@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maldives 3D — Archipelago Game Map</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./public/vendor/three/three.module.js",
+          "three/addons/": "./public/vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Game HUD Overlay -->
+    <div id="hud">
+      <div class="hud-top-left">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>MALDIVES 3D</h1>
+            <p class="subtitle">1,560 Islands · 2,573 Reefs · 38,763 Buildings</p>
+          </div>
+        </div>
+
+        <div class="quick-jumps">
+          <button data-jump="male">Malé Capital</button>
+          <button data-jump="hulhumale">Hulhumalé</button>
+          <button data-jump="maafushi">Maafushi</button>
+          <button data-jump="addu">Addu City</button>
+          <button data-jump="baa">Baa Biosphere</button>
+          <button data-jump="overview">Full Archipelago</button>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="control-card">
+          <div class="card-title">Seaplane & Hybrid Data</div>
+          <div class="btn-row">
+            <button id="toggle-flight">Fly Seaplane</button>
+            <button id="toggle-labels">Labels: ON</button>
+          </div>
+          <div class="google-row">
+            <input id="gmaps-key" type="password" placeholder="Optional Google Maps API Key (Satellite)" />
+            <button id="apply-gmaps">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="island-inspector" class="island-inspector hidden">
+        <button id="close-inspector" title="Close">×</button>
+        <div class="insp-badge" id="insp-cat">Island</div>
+        <h2 id="insp-name">Malé</h2>
+        <div class="insp-dv" id="insp-dv">މާލެ</div>
+        <div class="insp-grid">
+          <div><span>Atoll</span><strong id="insp-atoll">Kaafu</strong></div>
+          <div><span>Area</span><strong id="insp-area">195 ha</strong></div>
+        </div>
+        <button id="insp-fly" class="fly-btn">Fly Closer</button>
+      </div>
+
+      <div class="hud-bottom">
+        <div id="telemetry">Alt: 1,200 m · Atoll: Kaafu · Loaded: 1/21 atolls · 60 FPS</div>
+        <div class="controls-hint">Orbit: Drag/Scroll · Seaplane: W/S Speed, A/D Bank, E/Q Climb/Dive · Click Island: Inspect · Buildings, roads, airports &amp; harbours © OpenStreetMap contributors · Reefs © Allen Coral Atlas (CC BY 4.0) · Islands &amp; depths: OneMap Maldives</div>
+      </div>
+    </div>
+
+    <div id="labels-layer"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
